@@ -77,16 +77,29 @@
   .nav .btn { padding: 12px 20px; color: var(--cream); }
   .menu-btn { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; color: var(--ink); }
 
-  /* Hero */
-  .hero { padding: 56px 0 96px; }
-  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; }
-  .hero h1 { margin-bottom: 28px; }
+  /* Header over the black hero */
+  .site-header.on-dark { background: #000; border-bottom-color: transparent; }
+  .site-header.on-dark .brand, .site-header.on-dark .nav a:not(.btn) { color: var(--cream); }
+  .site-header.on-dark .brand-name span { color: rgba(250,246,238,.62); }
+  .site-header.on-dark .nav a:not(.btn):hover { color: var(--gold); }
+  .site-header.on-dark .nav .btn { background: var(--gold); color: var(--ink); }
+  .site-header.on-dark .menu-btn { color: var(--cream); }
+  .site-header { transition: border-color .2s, background .25s; }
+  .brand, .nav a { transition: color .25s; }
+
+  /* Hero: pure black (#000) so the logo's own black background blends in */
+  .hero { background: #000; color: rgba(250,246,238,.78); padding: 40px 0 88px; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
+  .hero h1 { color: var(--cream); margin-bottom: 28px; }
+  .hero h1 .accent { color: var(--gold); }
   .hero p.lead { font-size: 1.12rem; max-width: 34em; margin: 0 0 34px; }
-  .hero-art { position: relative; background: #000; border-radius: 28px; aspect-ratio: 1 / 1.02; overflow: hidden; box-shadow: 0 30px 60px rgba(21,19,15,.18); }
-  .hero-art img { width: 100%; height: 100%; object-fit: contain; padding: 9%; }
-  .hero-art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 45%, rgba(201,162,74,.14), transparent 70%); pointer-events: none; }
-  .badge { position: absolute; left: 22px; bottom: 22px; z-index: 2; display: flex; align-items: center; gap: 10px; background: var(--cream); color: var(--ink); padding: 10px 16px 10px 10px; border-radius: 999px; font-weight: 700; font-size: .86rem; }
-  .badge i { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; font-style: normal; font-size: .8rem; }
+  .hero .pill { background: rgba(201,162,74,.16); color: var(--gold); border: 1px solid rgba(201,162,74,.35); }
+  .hero .btn-line { color: var(--cream); border-color: rgba(250,246,238,.4); }
+  .hero .btn-line:hover { border-color: var(--cream); }
+  .hero-art { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .hero-art img { width: 100%; max-width: 560px; height: auto; }
+  .badge { display: flex; align-items: center; gap: 10px; background: rgba(250,246,238,.08); border: 1px solid rgba(250,246,238,.16); color: var(--cream); padding: 10px 18px 10px 10px; border-radius: 999px; font-weight: 700; font-size: .86rem; }
+  .badge i { width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: #000; display: grid; place-items: center; font-style: normal; font-size: .8rem; }
 
   /* Promises strip */
   .strip { background: var(--paper); border-block: 1px solid var(--line); padding: 64px 0; }
@@ -207,6 +220,9 @@
     .nav.open { display: flex; }
     .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .nav .btn { margin-top: 16px; }
+    .site-header.on-dark .nav { background: #000; border-bottom-color: rgba(250,246,238,.12); }
+    .site-header.on-dark .nav a:not(.btn) { border-bottom-color: rgba(250,246,238,.12); }
+    .hero-art img { max-width: 360px; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -225,7 +241,7 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header" id="header">
+<header class="site-header on-dark" id="header">
   <div class="wrap head">
     <a class="brand" href="#top" aria-label="Caretela Solutions and Services, home">
       <span class="brand-mark" role="img" aria-label="Caretela CS monogram"></span>
@@ -252,7 +268,7 @@
         <h1>One company.<br><span class="accent">Endless solutions.</span></h1>
         <p class="lead">Staffing, customer support, virtual teams, repairs, logistics and consulting, delivered by one partner who answers for all of it. Tell us what's slowing your business down and we'll put the right people on it.</p>
         <div class="btn-row">
-          <a class="btn btn-dark" href="#contact">Book a consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-gold" href="#contact">Book a consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-line" href="#how">See how it works <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
@@ -509,7 +525,13 @@
 
     // Header border once the page scrolls.
     var header = document.getElementById('header');
-    function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+    var hero = document.querySelector('.hero');
+    function onScroll() {
+      var overHero = hero.getBoundingClientRect().bottom > header.offsetHeight;
+      header.classList.toggle('on-dark', overHero);
+      header.classList.toggle('scrolled', !overHero && window.scrollY > 8);
+    }
+    window.addEventListener('resize', onScroll);
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
     // Gentle reveal on scroll.
