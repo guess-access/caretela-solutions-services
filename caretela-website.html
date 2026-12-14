@@ -63,29 +63,20 @@
   .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* Header */
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(250,246,238,.92); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-  .site-header.scrolled { border-bottom-color: var(--line); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--gold); border-bottom: 1px solid transparent; transition: box-shadow .2s; }
+  .site-header.scrolled { box-shadow: 0 6px 20px rgba(0,0,0,.18); }
   .head { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
   .brand-mark { width: 44px; height: 44px; border-radius: 12px; background: #000 var(--logo) center/118% no-repeat; flex: none; }
   .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
   .brand-name b { font-weight: 800; font-size: 1.02rem; letter-spacing: .06em; }
-  .brand-name span { font-size: .72rem; font-weight: 600; letter-spacing: .1em; color: var(--ink-soft); }
+  .brand-name span { font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: rgba(21,19,15,.78); }
   .nav { display: flex; align-items: center; gap: 30px; }
   .nav a { text-decoration: none; font-weight: 600; font-size: .94rem; color: var(--ink); }
-  .nav a:not(.btn):hover { color: var(--bronze); }
+  .nav a:not(.btn):hover { color: #000; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
   .nav .btn { padding: 12px 20px; color: var(--cream); }
   .menu-btn { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; color: var(--ink); }
 
-  /* Header over the black hero */
-  .site-header.on-dark { background: #000; border-bottom-color: transparent; }
-  .site-header.on-dark .brand, .site-header.on-dark .nav a:not(.btn) { color: var(--cream); }
-  .site-header.on-dark .brand-name span { color: rgba(250,246,238,.62); }
-  .site-header.on-dark .nav a:not(.btn):hover { color: var(--gold); }
-  .site-header.on-dark .nav .btn { background: var(--gold); color: var(--ink); }
-  .site-header.on-dark .menu-btn { color: var(--cream); }
-  .site-header { transition: border-color .2s, background .25s; }
-  .brand, .nav a { transition: color .25s; }
 
   /* Hero: pure black (#000) so the logo's own black background blends in */
   .hero { background: #000; color: rgba(250,246,238,.78); padding: 40px 0 88px; }
@@ -220,8 +211,8 @@
     .nav.open { display: flex; }
     .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .nav .btn { margin-top: 16px; }
-    .site-header.on-dark .nav { background: #000; border-bottom-color: rgba(250,246,238,.12); }
-    .site-header.on-dark .nav a:not(.btn) { border-bottom-color: rgba(250,246,238,.12); }
+    .nav { background: var(--gold); border-bottom-color: rgba(0,0,0,.15); }
+    .nav a:not(.btn) { border-bottom-color: rgba(0,0,0,.15); }
     .hero-art img { max-width: 360px; }
   }
   @media (max-width: 640px) {
@@ -241,7 +232,7 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header on-dark" id="header">
+<header class="site-header" id="header">
   <div class="wrap head">
     <a class="brand" href="#top" aria-label="Caretela Solutions and Services, home">
       <span class="brand-mark" role="img" aria-label="Caretela CS monogram"></span>
@@ -525,13 +516,7 @@
 
     // Header border once the page scrolls.
     var header = document.getElementById('header');
-    var hero = document.querySelector('.hero');
-    function onScroll() {
-      var overHero = hero.getBoundingClientRect().bottom > header.offsetHeight;
-      header.classList.toggle('on-dark', overHero);
-      header.classList.toggle('scrolled', !overHero && window.scrollY > 8);
-    }
-    window.addEventListener('resize', onScroll);
+    function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
     // Gentle reveal on scroll.
